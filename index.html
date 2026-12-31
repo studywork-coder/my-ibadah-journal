@@ -112,6 +112,8 @@ let monthView=new Date(selected.getFullYear(),selected.getMonth(),1);
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayStart=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const isFuture=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate())>todayStart();
 const getRecord=d=>records[keyOf(d)]||{quran:false,ikhlas:0,swalath:0};
 function setMsg(txt){$('syncMessage').textContent=txt||''}
 
