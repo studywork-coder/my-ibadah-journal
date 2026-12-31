@@ -186,7 +186,13 @@ function drawCalendar(){
   btn.setAttribute('aria-label',d.toDateString());let num=document.createElement('div');num.className='num';num.textContent=d.getDate();btn.append(num);
   let dots=document.createElement('div');dots.className='dots';
   [r.quran,(r.ikhlas||0)>0,(r.swalath||0)>0].forEach(v=>{let dot=document.createElement('i');dot.className='dot'+(v?' done':'');dots.append(dot)});
-  btn.append(dots);btn.addEventListener('click',()=>{selected=new Date(d);if(d.getMonth()!==monthView.getMonth())monthView=new Date(d.getFullYear(),d.getMonth(),1);render()});root.append(btn);
+ btn.append(dots);
+if(isFuture(d)){
+  btn.disabled=true;
+}else{
+  btn.addEventListener('click',()=>{selected=new Date(d);if(d.getMonth()!==monthView.getMonth())monthView=new Date(d.getFullYear(),d.getMonth(),1);render()});
+}
+root.append(btn);
  }
 }
 
